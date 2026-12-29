@@ -1,0 +1,125 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background: #f3f6f8;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 14px 24px;
+    color: #fff;
+    background: #0f766e;
+}
+
+.navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-right: auto;
+}
+
+.navbar a {
+    color: #fff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.ringkasan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.kartu {
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #d9e0e6;
+    border-radius: 6px;
+}
+
+.kartu span,
+.kartu strong {
+    display: block;
+}
+
+.kartu strong {
+    margin-top: 6px;
+    font-size: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #d9e0e6;
+}
+
+.gagal {
+    color: #b91c1c;
+}
+
+.sukses {
+    color: #15803d;
+}
+
+.halaman-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.kotak-login {
+    width: 100%;
+    max-width: 360px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #d9e0e6;
+    border-radius: 6px;
+}
+
+.kotak-login h1 {
+    margin: 0;
+    color: #0f766e;
+}
+
+.kotak-login label {
+    display: block;
+    margin: 14px 0 6px;
+}
+
+.kotak-login input,
+.kotak-login button {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #9aa7b3;
+    border-radius: 4px;
+}
+
+.kotak-login button {
+    margin-top: 20px;
+    color: #fff;
+    background: #0f766e;
+    border-color: #0f766e;
+    cursor: pointer;
+}
