@@ -1,3 +1,15 @@
+<?php
+session_start();
+require_once ("/cek-login.php");
+require_once ("/koneksi.php");
+
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+
+$sql = "SELECT id, nama_item, jenis, harga, stok FROM item ORDER BY id DESC";
+$hasil = mysqli_query($koneksi, $sql);
+$jumlah = mysqli_num_rows($hasil);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,10 +30,20 @@
 <body>
     <h1>Data Layanan Klinik</h1>
     <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?></strong></p>
+    <a href="tambah.php">Tambah Layanan</a> 
+
+    <?php if ($status === "sukses") { ?>
+        <p class="sukses">Data layanan berhasil disimpan.</p>
+    <?php } elseif ($status === "diubah") { ?>
+        <p class="sukses">Data layanan berhasil diperbarui.</p>
+    <?php } elseif ($status === "terhapus") { ?>
+        <p class="sukses">Data layanan berhasil dihapus.</p>
+    <?php } ?>
+
     <table border="1">
         <tr>
             <th>No</th>
-            <th>Nama Layanan / Obat</th>
+            <th>Nama Layanan dan Obat</th>
             <th>Jenis</th>
             <th>Harga</th>
             <th>Stok</th>
@@ -33,6 +55,14 @@
                 <td><?php echo htmlspecialchars($baris["jenis"]); ?></td>
                 <td>Rp <?php echo number_format($baris["harga"], 0, ',', '.'); ?></td>
                 <td><?php echo (int) $baris["stok"]; ?></td>
+                <td>
+                    <a href="edit.php?id=<?= (int) $baris["id"]; ?>">Edit</a>
+                    <form class="inline" action="hapus.php" method="post"
+                          onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                        <input type="hidden" name="id" value="<?php echo (int) $baris["id"]; ?>">
+                        <button type="submit">Hapus</button>
+                    </form>
+                </td>
             </tr>
         <?php } ?>
     </table>
