@@ -1,3 +1,43 @@
+<?php
+require_once "../cek-login.php";
+require_once "../koneksi.php";
+
+$errors = array();
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama_layanan = isset($_POST["nama_layanan"]) ? trim($_POST["nama_layanan"]) : "";
+    $harga        = isset($_POST["harga"]) ? trim($_POST["harga"]) : "";
+
+    if (empty($nama_layanan)) {
+        $errors[] = "Nama layanan tidak boleh kosong.";
+    }
+    if ($harga === "" || !is_numeric($harga) || (float)$harga <= 0) {
+        $errors[] = "Harga harus berupa angka dan lebih dari 0.";
+    }
+
+    if (empty($errors)) {
+        $sql = "INSERT INTO layanan (nama_layanan, harga) VALUES (?, ?)";
+        $stmt = mysqli_prepare($koneksi, $sql);
+
+        if ($stmt) {
+            $harga_num = (float) $harga;
+            mysqli_stmt_bind_param($stmt, "sd", $nama_layanan, $harga_num);
+
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                mysqli_close($koneksi);
+                header("Location: index.php?status=sukses");
+                exit;
+            } else {
+                $errors[] = "Gagal menyimpan: " . mysqli_stmt_error($stmt);
+            }
+            mysqli_stmt_close($stmt);
+        } else {
+            $errors[] = mysqli_error($koneksi);
+        }
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,7 +53,16 @@
 </style>
 </head>
 <body>
-<h1>TAMBAH LAYANAN</h1>
+<h1>TAMBAH LAYANAN KLINIK</h1>
+<?php if (!empty($errors)) { ?>
+    <div class="gagal">
+        <ul>
+            <?php foreach ($errors as $pesan) { ?>
+                <li><?php echo htmlspecialchars($pesan); ?></li>
+            <?php } ?>
+        </ul>
+    </div>
+<?php } ?>
 
 <form action="" method="post">
     <label for="nama_layanan">Nama Layanan</label>
