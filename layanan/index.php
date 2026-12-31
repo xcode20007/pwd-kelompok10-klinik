@@ -3,6 +3,7 @@ session_start();
 require_once ("../cek-login.php");
 require_once ("../koneksi.php");
 
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
 $sql = "SELECT id_layanan, nama_layanan, harga FROM layanan ORDER BY id_layanan DESC";
 $hasil = mysqli_query($koneksi, $sql);
 ?>
@@ -27,17 +28,36 @@ $hasil = mysqli_query($koneksi, $sql);
 <body>
     <h1>DATA LAYANAN KLINIK</h1>
     <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?></strong></p>
+    <a href="tambah.php">Tambah Layanan</a>
+    <?php if ($status === "sukses") { ?>
+        <p class="sukses">Data layanan berhasil disimpan.</p>
+    <?php } elseif ($status === "diubah") { ?>
+        <p class="sukses">Data layanan berhasil diperbarui.</p>
+    <?php } elseif ($status === "terhapus") { ?>
+        <p class="sukses">Data layanan berhasil dihapus.</p>
+    <?php } elseif ($status === "gagal_hapus") { ?>
+        <p class="gagal">Data layanan gagal dihapus karena sedang digunakan di data transaksi.</p>
+    <?php } ?>
     <table border="1">
         <tr>
             <th>No</th>
             <th>Nama Layanan</th>
             <th>Harga</th>
+            <th>Aksi</th>
         </tr>
         <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
             <tr>
                 <td><?php echo $no++; ?></td>
                 <td><?php echo htmlspecialchars($baris["nama_layanan"]); ?></td>
                 <td>Rp <?php echo number_format($baris["harga"], 0, ',', '.'); ?></td>
+                <td>
+                    <a href="edit.php?id=<?= (int) $baris["id_layanan"]; ?>">Edit</a>
+                    <form class="inline" action="hapus.php" method="post"
+                          onsubmit="return confirm('Yakin ingin menghapus layanan ini?');">
+                        <input type="hidden" name="id_layanan" value="<?php echo (int) $baris["id_layanan"]; ?>">
+                        <button type="submit">Hapus</button>
+                    </form>
+                </td>
             </tr>
         <?php } ?>
     </table>
