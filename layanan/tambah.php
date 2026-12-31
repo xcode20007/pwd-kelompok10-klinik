@@ -64,15 +64,31 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 <?php } ?>
 
-<form action="" method="post">
+<form action="" method="post" onsubmit="return validasiForm();">
     <label for="nama_layanan">Nama Layanan</label>
     <input type="text" id="nama_layanan" name="nama_layanan" maxlength="100" required>
 
     <label for="harga">Harga</label>
     <input type="number" id="harga" name="harga" min="1" step="0.01" required>
     <br>
-    <button type="submit">Simpan</button><br>
+    <button type="submit">Simpan</button>
     <a href="index.php">Kembali</a>
 </form>
+<script>
+    function validasiForm() {
+        var nama = document.getElementById("nama_layanan").value.trim();
+        var harga = document.getElementById("harga").value;
+
+        if (nama === "") {
+            alert("Nama layanan tidak boleh kosong!");
+            return false;
+        }
+        if (harga === "" || parseFloat(harga) <= 0) {
+            alert("Harga harus lebih dari 0!");
+            return false;
+        }
+        return true;
+    }
+</script>
 </body>
 </html>
