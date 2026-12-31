@@ -17,5 +17,28 @@
 </head>
 <body>
     <h1>Data Layanan Klinik</h1>
+    <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?></strong></p>
+    <table border="1">
+        <tr>
+            <th>No</th>
+            <th>Nama Layanan / Obat</th>
+            <th>Jenis</th>
+            <th>Harga</th>
+            <th>Stok</th>
+        </tr>
+        <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+            <tr>
+                <td><?php echo $no++; ?></td>
+                <td><?php echo htmlspecialchars($baris["nama_item"]); ?></td>
+                <td><?php echo htmlspecialchars($baris["jenis"]); ?></td>
+                <td>Rp <?php echo number_format($baris["harga"], 0, ',', '.'); ?></td>
+                <td><?php echo (int) $baris["stok"]; ?></td>
+            </tr>
+        <?php } ?>
+    </table>
+<?php
+mysqli_free_result($hasil);
+mysqli_close($koneksi);
+?>
 </body>
 </html>
