@@ -1,3 +1,12 @@
+<?php
+session_start();
+require_once ("../cek-login.php");
+require_once ("../koneksi.php");
+
+$sql = "SELECT id_layanan, nama_layanan, harga FROM layanan ORDER BY id_layanan DESC";
+$hasil = mysqli_query($koneksi, $sql);
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,5 +26,24 @@
 </head>
 <body>
     <h1>DATA LAYANAN KLINIK</h1>
+    <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?></strong></p>
+    <table border="1">
+        <tr>
+            <th>No</th>
+            <th>Nama Layanan</th>
+            <th>Harga</th>
+        </tr>
+        <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+            <tr>
+                <td><?php echo $no++; ?></td>
+                <td><?php echo htmlspecialchars($baris["nama_layanan"]); ?></td>
+                <td>Rp <?php echo number_format($baris["harga"], 0, ',', '.'); ?></td>
+            </tr>
+        <?php } ?>
+    </table>
+<?php
+mysqli_free_result($hasil);
+mysqli_close($koneksi);
+?>
 </body>
 </html>
