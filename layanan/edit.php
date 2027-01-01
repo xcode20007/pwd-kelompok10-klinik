@@ -47,7 +47,7 @@ $data = mysqli_fetch_assoc($result);
 </head>
 <body>
     <h2>Edit Data Layanan</h2>
-    <form action="" method="POST">
+    <form action="" method="POST" onsubmit="return validasiEdit();">
         <input type="hidden" name="id_layanan" value="<?= (int) $data['id_layanan']; ?>">
 
         <label>Nama Layanan</label><br>
@@ -63,5 +63,21 @@ $data = mysqli_fetch_assoc($result);
         <button type="submit" name="update">Update Data</button>
         <a href="index.php">Kembali</a>
     </form>
+    <script>
+    function validasiEdit() {
+        var nama = document.querySelector('input[name="nama_layanan"]').value.trim();
+        var harga = document.querySelector('input[name="harga"]').value;
+
+        if (nama === "") {
+            alert("Nama layanan tidak boleh kosong!");
+            return false;
+        }
+        if (harga === "" || parseFloat(harga) <= 0) {
+            alert("Harga harus lebih dari 0!");
+            return false;
+        }
+        return true;
+    }
+</script>
 </body>
 </html>
