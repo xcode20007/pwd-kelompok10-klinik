@@ -6,6 +6,7 @@ require_once ("../koneksi.php");
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 $sql = "SELECT id_layanan, nama_layanan, harga FROM layanan ORDER BY id_layanan DESC";
 $hasil = mysqli_query($koneksi, $sql);
+$jumlah = mysqli_num_rows($hasil);
 ?>
 
 <!DOCTYPE html>
@@ -28,7 +29,7 @@ $hasil = mysqli_query($koneksi, $sql);
 <body>
     <h1>DATA LAYANAN KLINIK</h1>
     <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?></strong></p>
-    <a href="tambah.php">Tambah Layanan</a>
+    <a href="tambah.php">Tambah Layanan</a> | <a href="../index.php">Kembali ke Dashboard</a>
     <?php if ($status === "sukses") { ?>
         <p class="sukses">Data layanan berhasil disimpan.</p>
     <?php } elseif ($status === "diubah") { ?>
@@ -61,6 +62,7 @@ $hasil = mysqli_query($koneksi, $sql);
             </tr>
         <?php } ?>
     </table>
+    <p>Total data: <?php echo $jumlah; ?></p>
 <?php
 mysqli_free_result($hasil);
 mysqli_close($koneksi);
