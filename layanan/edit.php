@@ -41,12 +41,12 @@ $data = mysqli_fetch_assoc($result);
     <title>Edit Layanan</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 40px; }
-        h2 { color: navy; }
-        button { padding: 8px 20px; background: navy; color: white; border: none; cursor: pointer; }
+        h2 { color: black; }
+        button { padding: 8px 20px; background: #0f766e; color: white; border: none; cursor: pointer; }
     </style>
 </head>
 <body>
-    <h2>Edit Data Layanan</h2>
+    <h2>EDIT LAYANAN KLINIK</h2>
     <form action="" method="POST" onsubmit="return validasiEdit();">
         <input type="hidden" name="id_layanan" value="<?= (int) $data['id_layanan']; ?>">
 
@@ -56,11 +56,12 @@ $data = mysqli_fetch_assoc($result);
             maxlength="100" required>
         <br><br>
 
-        <label>Harga (Rp)</label><br>
+        <label>Harga</label><br>
         <input type="number" name="harga" value="<?= (float) $data['harga']; ?>" min="1" step="0.01" required>
         <br><br>
 
         <button type="submit" name="update">Update Data</button>
+        <br><br>
         <a href="index.php">Kembali</a>
     </form>
     <script>
