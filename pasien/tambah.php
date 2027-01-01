@@ -1,54 +1,115 @@
+
 <?php
-if (empty($errors)) {
-    require_once "../koneksi.php";
+require_once "../koneksi.php";
 
-    $sql = "INSERT INTO pasien (id, nama, no_hp, alamat)
-            VALUES (?, ?, ?, ?)";
+$errors = array();
 
-    $stmt = mysqli_prepare($koneksi, $sql);
+$nama = "";
+$alamat = "";
+$no_hp = "";
 
-    if ($stmt) {
-        mysqli_stmt_bind_param(
-            $stmt, "sssss", $id, $nama, $no_hp, $alamat
-        );
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-        if (mysqli_stmt_execute($stmt)) {
-            $berhasil = true;
-        } else {
-            $pesan_db = mysqli_stmt_error($stmt);
-        }
+    $nama = trim($_POST["nama"] ?? "");
+    $alamat = trim($_POST["alamat"] ?? "");
+    $no_hp = trim($_POST["no_hp"] ?? "");
 
-        mysqli_stmt_close($stmt);
-    } else {
-        $pesan_db = mysqli_error($koneksi);
+    // Validasi nama
+    if (empty($nama)) {
+        $errors[] = "Nama pasien tidak boleh kosong.";
     }
 
-    mysqli_close($koneksi);
+    if (strlen($nama) > 100) {
+        $errors[] = "Nama pasien maksimal 100 karakter.";
+    }
+
+    // Validasi nomor HP
+    if (strlen($no_hp) > 20) {
+        $errors[] = "Nomor HP maksimal 20 karakter.";
+    }
+
+    // Proses simpan data
+    if (empty($errors)) {
+
+        $sql = "INSERT INTO pasien (nama, alamat, no_hp)
+                VALUES (?, ?, ?)";
+
+        $stmt = mysqli_prepare($koneksi, $sql);
+
+        if ($stmt) {
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "sss",
+                $nama,
+                $alamat,
+                $no_hp
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+
+                mysqli_stmt_close($stmt);
+                mysqli_close($koneksi);
+
+                header("Location: index.php?status=sukses");
+                exit;
+
+            } else {
+                $errors[] = "Data pasien gagal disimpan.";
+            }
+
+            mysqli_stmt_close($stmt);
+
+        } else {
+            $errors[] = "Query gagal dijalankan.";
+        }
+    }
 }
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tambah Data Pasien</title>
 </head>
 <body>
-    <headear>
-        <h1>Data Pasien</h1>
-        <a href="index.php">Kembali</a>
-        
 
-       <form method="post">
+    <h1>Tambah Data Pasien</h1>
 
-            <input type= "text" name="nama" placeholder="Nama Pasien">
-            <br><br>
-            <input type="text" name="alamat" placeholder="Alamat">
-            <br><br>    
-            <input type="text" name="no_hp" placeholder="No. HP">
-            <br><br>
-            <button type="submit">Simpan</button>
-        </form>
+    <a href="index.php">Kembali</a>
+
+    <?php foreach ($errors as $err) { ?>
+        <p>
+            <?php echo htmlspecialchars($err); ?>
+        </p>
+    <?php } ?>
+
+    <form method="post">
+
+        <label>Nama Pasien</label><br>
+        <input type="text"
+            name="nama"
+            value="<?php echo htmlspecialchars($nama); ?>"
+            maxlength="100"
+            required>
+        <br><br>
+
+        <label>Alamat</label><br>
+        <textarea name="alamat"><?php echo htmlspecialchars($alamat); ?></textarea>
+        <br><br>
+
+        <label>No. HP</label><br>
+        <input type="tel"
+            name="no_hp"
+            value="<?php echo htmlspecialchars($no_hp); ?>"
+            maxlength="20">
+        <br><br>
+
+        <button type="submit">Simpan</button>
+
+    </form>
 
 </body>
 </html>

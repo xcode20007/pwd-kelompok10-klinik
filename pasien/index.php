@@ -1,3 +1,4 @@
+
 <?php
 require_once "../koneksi.php";
 
@@ -9,28 +10,7 @@ if (!$hasil) {
 }
 
 $jumlah = mysqli_num_rows($hasil);
-?>
-<?php
 $status = $_GET["status"] ?? "";
-
-if ($status === "sukses") {
-    echo "<p>Data pasien berhasil ditambahkan.</p>";
-
-} elseif ($status === "edit_sukses") {
-    echo "<p>Data pasien berhasil diperbarui.</p>";
-
-} elseif ($status === "hapus_sukses") {
-    echo "<p>Data pasien berhasil dihapus.</p>";
-
-} elseif ($status === "hapus_ditolak") {
-    echo "<p>Pasien tidak ditemukan atau memiliki riwayat transaksi.</p>";
-
-} elseif ($status === "hapus_gagal") {
-    echo "<p>Data pasien gagal dihapus.</p>";
-
-} elseif ($status === "id_salah") {
-    echo "<p>ID pasien tidak valid.</p>";
-}
 ?>
 
 <!DOCTYPE html>
@@ -44,44 +24,75 @@ if ($status === "sukses") {
 
     <h1>Data Pasien</h1>
 
+    <?php if ($status === "sukses") { ?>
+        <p>Data pasien berhasil ditambahkan.</p>
+    <?php } elseif ($status === "edit_sukses") { ?>
+        <p>Data pasien berhasil diperbarui.</p>
+    <?php } elseif ($status === "hapus_sukses") { ?>
+        <p>Data pasien berhasil dihapus.</p>
+    <?php } elseif ($status === "hapus_ditolak") { ?>
+        <p>Pasien tidak ditemukan atau memiliki riwayat transaksi.</p>
+    <?php } elseif ($status === "hapus_gagal") { ?>
+        <p>Data pasien gagal dihapus.</p>
+    <?php } elseif ($status === "id_salah") { ?>
+        <p>ID pasien tidak valid.</p>
+    <?php } ?>
+
     <p>Jumlah Pasien: <?php echo $jumlah; ?></p>
 
     <a href="tambah.php">Tambah Data Pasien</a>
     <br><br>
 
-    <table>
-        <tr>
-            <th>No</th>
-            <th>Nama Pasien</th>
-            <th>Alamat</th>
-            <th>No. HP</th>
-            <th>Aksi</th>
-        </tr>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Pasien</th>
+                <th>Alamat</th>
+                <th>No. HP</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
 
-        <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+        <tbody>
+            <?php
+            $no = 1;
 
-        <tr>
-            <td><?php echo $no++; ?></td>
-            <td><?php echo htmlspecialchars($baris['nama']); ?></td>
-            <td><?php echo htmlspecialchars($baris['alamat'] ?? ''); ?></td>
-            <td><?php echo htmlspecialchars($baris['no_hp'] ?? ''); ?></td>
-            <td>
-                <a href="edit.php?id=<?php echo (int) $baris['id_pasien']; ?>">
-                    Edit
-                </a>
+            while ($baris = mysqli_fetch_assoc($hasil)) {
+            ?>
+                <tr>
+                    <td><?php echo $no++; ?></td>
 
-                <form class="inline" action="hapus.php" method="post"
-                    onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                    <td>
+                        <?php echo htmlspecialchars($baris["nama"]); ?>
+                    </td>
 
-                    <input type="hidden" name="id"
-                        value="<?php echo (int) $baris['id_pasien']; ?>">
+                    <td>
+                        <?php echo htmlspecialchars($baris["alamat"] ?? ""); ?>
+                    </td>
 
-                    <button type="submit">Hapus</button>
-                </form>
-            </td>
-        </tr>
+                    <td>
+                        <?php echo htmlspecialchars($baris["no_hp"] ?? ""); ?>
+                    </td>
 
-        <?php } ?>
+                    <td>
+                        <a href="edit.php?id=<?php echo (int) $baris["id_pasien"]; ?>">
+                            Edit
+                        </a>
+
+                        <form action="hapus.php" method="post"
+                            style="display:inline;"
+                            onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+
+                            <input type="hidden" name="id"
+                                value="<?php echo (int) $baris["id_pasien"]; ?>">
+
+                            <button type="submit">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php } ?>
+        </tbody>
     </table>
 
     <?php mysqli_free_result($hasil); ?>

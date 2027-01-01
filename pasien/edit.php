@@ -1,16 +1,17 @@
+
 <?php
 require_once "../koneksi.php";
 
-$id = (int) ($_POST["id"] ?? $_GET["id"] ?? 0);
+$id = (int) ($_GET["id"] ?? $_POST["id"] ?? 0);
 $errors = array();
 
 if ($id <= 0) {
     die("ID pasien tidak valid.");
 }
 
-// Mengambil data pasien
-$query = "SELECT * FROM pasien WHERE id_pasien = ?";
-$stmt = mysqli_prepare($koneksi, $query);
+// Fitur Untuk Mengambil Data Pasien
+$sql = "SELECT * FROM pasien WHERE id_pasien = ?";
+$stmt = mysqli_prepare($koneksi, $sql);
 
 if (!$stmt) {
     die("Query gagal dijalankan.");
@@ -19,16 +20,16 @@ if (!$stmt) {
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 
-$result = mysqli_stmt_get_result($stmt);
+$hasil = mysqli_stmt_get_result($stmt);
 
-if (!$result || mysqli_num_rows($result) == 0) {
+if (!$hasil || mysqli_num_rows($hasil) == 0) {
     die("Data pasien tidak ditemukan.");
 }
 
-$data = mysqli_fetch_assoc($result);
+$data = mysqli_fetch_assoc($hasil);
 mysqli_stmt_close($stmt);
 
-// Proses update data pasien
+// Fitur Untuk Update Data
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $nama = trim($_POST["nama"] ?? "");
@@ -39,28 +40,41 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Nama pasien tidak boleh kosong.";
     }
 
+    if (strlen($nama) > 100) {
+        $errors[] = "Nama pasien maksimal 100 karakter.";
+    }
+
     if (strlen($no_hp) > 20) {
         $errors[] = "Nomor HP maksimal 20 karakter.";
     }
 
     if (empty($errors)) {
 
-        $sql = "UPDATE pasien 
+        $sql = "UPDATE pasien
                 SET nama = ?, alamat = ?, no_hp = ?
                 WHERE id_pasien = ?";
 
         $stmt = mysqli_prepare($koneksi, $sql);
 
         if ($stmt) {
+
             mysqli_stmt_bind_param(
-                $stmt, "sssi", $nama, $alamat, $no_hp, $id
+                $stmt,
+                "sssi",
+                $nama,
+                $alamat,
+                $no_hp,
+                $id
             );
 
             if (mysqli_stmt_execute($stmt)) {
+
                 mysqli_stmt_close($stmt);
+                mysqli_close($koneksi);
 
                 header("Location: index.php?status=edit_sukses");
                 exit;
+
             } else {
                 $errors[] = "Data pasien gagal diperbarui.";
             }
@@ -72,6 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
+    // Mempertahankan input jika validasi gagal
     $data["nama"] = $nama;
     $data["alamat"] = $alamat;
     $data["no_hp"] = $no_hp;
@@ -96,22 +111,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <form method="post">
 
         <input type="hidden" name="id"
-            value="<?php echo (int) $data['id_pasien']; ?>">
+            value="<?php echo (int) $data["id_pasien"]; ?>">
 
         <label>Nama Pasien</label><br>
-        <input type="text" name="nama"
-            value="<?php echo htmlspecialchars($data['nama']); ?>"
-            maxlength="100" required>
+        <input type="text"
+            name="nama"
+            value="<?php echo htmlspecialchars($data["nama"]); ?>"
+            maxlength="100"
+            required>
         <br><br>
 
         <label>Alamat</label><br>
-        <input type="text" name="alamat"
-            value="<?php echo htmlspecialchars($data['alamat'] ?? ''); ?>">
+        <textarea name="alamat"><?php echo htmlspecialchars($data["alamat"] ?? ""); ?></textarea>
         <br><br>
 
         <label>No. HP</label><br>
-        <input type="tel" name="no_hp"
-            value="<?php echo htmlspecialchars($data['no_hp'] ?? ''); ?>"
+        <input type="tel"
+            name="no_hp"
+            value="<?php echo htmlspecialchars($data["no_hp"] ?? ""); ?>"
             maxlength="20">
         <br><br>
 

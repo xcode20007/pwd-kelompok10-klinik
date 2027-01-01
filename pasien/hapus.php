@@ -1,6 +1,8 @@
+
 <?php
 require_once "../koneksi.php";
 
+// Hapus hanya boleh menggunakan POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.php");
     exit;
@@ -13,11 +15,12 @@ if ($id <= 0) {
     exit;
 }
 
-// Menghapus pasien yang belum memiliki transaksi
-$sql = "DELETE FROM pasien 
+// Mencegah penghapusan pasien yang memiliki transaksi
+$sql = "DELETE FROM pasien
         WHERE id_pasien = ?
         AND NOT EXISTS (
-            SELECT 1 FROM transaksi
+            SELECT 1
+            FROM transaksi
             WHERE transaksi.id_pasien = pasien.id_pasien
         )";
 
@@ -31,11 +34,13 @@ if (!$stmt) {
 mysqli_stmt_bind_param($stmt, "i", $id);
 
 if (mysqli_stmt_execute($stmt)) {
+
     if (mysqli_stmt_affected_rows($stmt) > 0) {
         $status = "hapus_sukses";
     } else {
         $status = "hapus_ditolak";
     }
+
 } else {
     $status = "hapus_gagal";
 }
