@@ -17,7 +17,7 @@ $password = isset($_POST["password"]) ? $_POST["password"] : "";
 $user = null;
 
 if ($username !== "" && $password !== "") {
-    $query = "SELECT id, username, password, nama_lengkap FROM users WHERE username = ?";
+    $query = "SELECT id_user, username, password, nama FROM user WHERE username = ?";
     $stmt = mysqli_prepare($koneksi, $query);
 
     if ($stmt) {
@@ -33,14 +33,15 @@ if ($user && password_verify($password, $user["password"])) {
 
     session_regenerate_id(true);
 
-    $_SESSION["user_id"]      = $user["id"];
+    $_SESSION["user_id"]      = $user["id_user"];
     $_SESSION["username"]     = $user["username"];
-    $_SESSION["nama_lengkap"] = $user["nama_lengkap"];
+    $_SESSION["nama_lengkap"] = $user["nama"];
 
-    header("Location: data.php");
+    header("Location: index.php");
     exit;
 }
 
 $_SESSION["login_error"] = "Username atau password salah.";
+$_SESSION["login_username"] = $username;
 header("Location: login.php");
 exit;
