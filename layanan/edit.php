@@ -2,7 +2,24 @@
 require_once "../cek-login.php";
 require_once "../koneksi.php";
 
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$id = isset($_GET['id']) ? (int) $_GET['id'] : (int) ($_POST['id_layanan'] ?? 0);
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama_layanan = trim($_POST['nama_layanan']);
+    $harga        = (float) $_POST['harga'];
+
+    $query_update = "UPDATE layanan SET nama_layanan = ?, harga = ? WHERE id_layanan = ?";
+    $stmt_update = mysqli_prepare($koneksi, $query_update);
+    mysqli_stmt_bind_param($stmt_update, "sdi", $nama_layanan, $harga, $id);
+
+    if (mysqli_stmt_execute($stmt_update)) {
+        mysqli_stmt_close($stmt_update);
+        header("Location: index.php?status=diubah");
+        exit;
+    } else {
+        die("Gagal memperbarui data: " . mysqli_stmt_error($stmt_update));
+    }
+}
 
 $query = "SELECT * FROM layanan WHERE id_layanan = ?";
 $stmt = mysqli_prepare($koneksi, $query);
