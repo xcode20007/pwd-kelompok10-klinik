@@ -12,8 +12,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($nama_layanan)) {
         $errors[] = "Nama layanan tidak boleh kosong.";
     }
-    if ($harga === "" || !is_numeric($harga) || (float) $harga <= 0) {
-        $errors[] = "Harga harus berupa angka dan lebih dari 0.";
+    if ($harga === "") {
+        $errors[] = "Harga tidak boleh kosong.";
+    } elseif (!is_numeric($harga)) {
+        $errors[] = "Harga harus berupa angka.";
+    } elseif ((float) $harga <= 0) {
+        $errors[] = "Harga harus lebih dari 0.";
     }
 
     if (empty($errors)) {
@@ -110,7 +114,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 alert("Nama layanan tidak boleh kosong!");
                 return false;
             }
-            if (harga === "" || parseFloat(harga) <= 0) {
+            if (harga === "") {
+                alert("Harga tidak boleh kosong!");
+                return false;
+            }
+            if (parseFloat(harga) <= 0) {
                 alert("Harga harus lebih dari 0!");
                 return false;
             }
