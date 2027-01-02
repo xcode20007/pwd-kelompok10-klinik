@@ -75,6 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Data Pasien</title>
+
     <link rel="stylesheet" href="/pwd-kelompok10-klinik/css/style.css?v=2">
 </head>
 
@@ -86,17 +87,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- Menampilkan pesan kesalahan -->
     <?php if (!empty($errors)) { ?>
+
         <div>
             <?php foreach ($errors as $err) { ?>
                 <p>
-                    <?php echo htmlspecialchars(
+                    <?php
+                    echo htmlspecialchars(
                         $err,
                         ENT_QUOTES,
                         "UTF-8"
-                    ); ?>
+                    );
+                    ?>
                 </p>
             <?php } ?>
         </div>
+
     <?php } ?>
 
     <!-- Form tambah pasien -->
@@ -108,11 +113,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input
             type="text"
             name="nama"
-            value="<?php echo htmlspecialchars(
-                $nama,
-                ENT_QUOTES,
-                "UTF-8"
-            ); ?>"
+            value="<?php
+                echo htmlspecialchars(
+                    $nama,
+                    ENT_QUOTES,
+                    "UTF-8"
+                );
+            ?>"
             maxlength="100"
             required
         >
@@ -121,6 +128,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <label>Alamat</label>
         <br>
+
         <textarea name="alamat"><?php
             echo htmlspecialchars(
                 $alamat,
@@ -128,20 +136,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 "UTF-8"
             );
         ?></textarea>
+
         <br><br>
+
         <label>No. HP</label>
         <br>
-        <input>
+
+        <input
             type="tel"
             name="no_hp"
-            value="<?php echo htmlspecialchars(
-                $no_hp,
-                ENT_QUOTES,
-                "UTF-8"
-            ); ?>"
+            value="<?php
+                echo htmlspecialchars(
+                    $no_hp,
+                    ENT_QUOTES,
+                    "UTF-8"
+                );
+            ?>"
             maxlength="20"
+        >
+
         <br><br>
+
         <button type="submit">Simpan</button>
+
     </form>
+
 </body>
 </html>
