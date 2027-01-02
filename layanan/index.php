@@ -14,7 +14,7 @@ $jumlah = mysqli_num_rows($hasil);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DATA LAYANAN KLINIK</title>
+    <title>Data Layanan Klinik</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
         .navbar {
@@ -27,7 +27,14 @@ $jumlah = mysqli_num_rows($hasil);
         .navbar-left { display: flex; align-items: center; gap: 18px; }
         .navbar a { color: white; text-decoration: none; font-weight: bold; }
         .navbar a:hover { text-decoration: underline; }
-        .btn-logout { background: white; color: #0f766e !important; padding: 4px 10px; }
+        .btn-logout {
+            background: white;
+            color: black !important;
+            padding: 4px 10px;
+            border: 1px solid lightgray;
+            font-size: 13px;
+            font-weight: normal !important;
+        }
         .container { max-width: 800px; margin: 30px auto; padding: 0 20px; text-align: center; }
         h1 { color: black; }
         .header-kiri { text-align: left; }
@@ -46,6 +53,7 @@ $jumlah = mysqli_num_rows($hasil);
         .sukses { background: honeydew; border-left: 5px solid green; padding: 10px; text-align: left; }
         .gagal { background: mistyrose; border-left: 5px solid red; padding: 10px; text-align: left; }
         form.inline { display: inline; }
+        .total { text-align: right; }
     </style>
 </head>
 <body>
@@ -61,7 +69,7 @@ $jumlah = mysqli_num_rows($hasil);
     </div>
 
     <div class="container">
-        <h1>DATA LAYANAN KLINIK</h1>
+        <h1>Data Layanan Klinik</h1>
         <div class="header-kiri">
             <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?></strong></p>
             <a href="tambah.php" class="btn-tambah">Tambah Layanan</a>
@@ -100,7 +108,7 @@ $jumlah = mysqli_num_rows($hasil);
                 </tr>
             <?php } ?>
         </table>
-        <p>Total data: <?php echo $jumlah; ?></p>
+        <p class="total">Total data: <?php echo $jumlah; ?></p>
     </div>
 
     <?php

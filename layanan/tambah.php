@@ -53,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </style>
 </head>
 <body>
-<h1>TAMBAH LAYANAN KLINIK</h1>
+<h1>Tambah Layanan Klinik</h1>
 <?php if (!empty($errors)) { ?>
     <div class="gagal">
         <ul>

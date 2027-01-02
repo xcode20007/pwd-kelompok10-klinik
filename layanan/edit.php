@@ -46,7 +46,7 @@ $data = mysqli_fetch_assoc($result);
     </style>
 </head>
 <body>
-    <h2>EDIT LAYANAN KLINIK</h2>
+    <h2>Edit Layanan Klinik</h2>
     <form action="" method="POST" onsubmit="return validasiEdit();">
         <input type="hidden" name="id_layanan" value="<?= (int) $data['id_layanan']; ?>">
 
