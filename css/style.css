@@ -73,7 +73,7 @@ td {
 }
 
 .gagal {
-    color: #b91c1c;
+    color: #b31c1c;
 }
 
 .sukses {
@@ -123,3 +123,97 @@ td {
     border-color: #0f766e;
     cursor: pointer;
 }
+
+/* ==============================
+   TAMPILAN HALAMAN PASIEN
+================================ */
+
+body.halaman-pasien {
+    padding: 24px;
+}
+
+/* Judul halaman */
+.halaman-pasien h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #0f766e;
+}
+
+/* Link halaman pasien */
+.halaman-pasien a {
+    color: #0f766e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.halaman-pasien a:hover {
+    text-decoration: underline;
+}
+
+/* Label form */
+.halaman-pasien label {
+    display: inline-block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+/* Input dan textarea */
+.halaman-pasien input[type="text"],
+.halaman-pasien input[type="tel"],
+.halaman-pasien textarea {
+    width: 100%;
+    max-width: 520px;
+    padding: 10px 12px;
+    font: inherit;
+    border: 1px solid #9aa7b3;
+    border-radius: 4px;
+}
+
+.halaman-pasien textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Tombol */
+.halaman-pasien button {
+    padding: 10px 18px;
+    color: #fff;
+    background: #0f766e;
+    border: 1px solid #0f766e;
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.halaman-pasien button:hover {
+    background: #115e59;
+}
+
+/* Tabel pasien */
+.halaman-pasien table {
+    margin-top: 18px;
+}
+
+.halaman-pasien th {
+    color: #fff;
+    background: #0f766e;
+}
+
+.halaman-pasien td {
+    vertical-align: middle;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 600px) {
+    body.halaman-pasien {
+        padding: 14px;
+    }
+
+    .halaman-pasien table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
