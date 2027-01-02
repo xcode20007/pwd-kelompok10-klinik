@@ -1,4 +1,3 @@
-
 <?php
 require_once "../koneksi.php";
 
@@ -10,12 +9,13 @@ $no_hp = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
+    // Mengambil data dari form
     $nama = trim($_POST["nama"] ?? "");
     $alamat = trim($_POST["alamat"] ?? "");
     $no_hp = trim($_POST["no_hp"] ?? "");
 
-    // Validasi nama
-    if (empty($nama)) {
+    // Validasi nama pasien
+    if ($nama === "") {
         $errors[] = "Nama pasien tidak boleh kosong.";
     }
 
@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Nomor HP maksimal 20 karakter.";
     }
 
-    // Proses simpan data
+    // Proses menyimpan data
     if (empty($errors)) {
 
         $sql = "INSERT INTO pasien (nama, alamat, no_hp)
@@ -49,19 +49,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if (mysqli_stmt_execute($stmt)) {
 
                 mysqli_stmt_close($stmt);
-                mysqli_close($koneksi);
 
                 header("Location: index.php?status=sukses");
                 exit;
 
             } else {
+
                 $errors[] = "Data pasien gagal disimpan.";
+
+                mysqli_stmt_close($stmt);
             }
 
-            mysqli_stmt_close($stmt);
-
         } else {
-            $errors[] = "Query gagal dijalankan.";
+
+            $errors[] = "Terjadi kesalahan saat memproses data.";
         }
     }
 }
@@ -69,47 +70,78 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Data Pasien</title>
+    <link rel="stylesheet" href="/pwd-kelompok10-klinik/css/style.css?v=2">
 </head>
-<body>
+
+<body class="halaman-pasien">
 
     <h1>Tambah Data Pasien</h1>
 
     <a href="index.php">Kembali</a>
 
-    <?php foreach ($errors as $err) { ?>
-        <p>
-            <?php echo htmlspecialchars($err); ?>
-        </p>
+    <!-- Menampilkan pesan kesalahan -->
+    <?php if (!empty($errors)) { ?>
+        <div>
+            <?php foreach ($errors as $err) { ?>
+                <p>
+                    <?php echo htmlspecialchars(
+                        $err,
+                        ENT_QUOTES,
+                        "UTF-8"
+                    ); ?>
+                </p>
+            <?php } ?>
+        </div>
     <?php } ?>
 
-    <form method="post">
+    <!-- Form tambah pasien -->
+    <form method="POST" action="">
 
-        <label>Nama Pasien</label><br>
-        <input type="text"
+        <label>Nama Pasien</label>
+        <br>
+
+        <input
+            type="text"
             name="nama"
-            value="<?php echo htmlspecialchars($nama); ?>"
+            value="<?php echo htmlspecialchars(
+                $nama,
+                ENT_QUOTES,
+                "UTF-8"
+            ); ?>"
             maxlength="100"
-            required>
+            required
+        >
+
         <br><br>
 
-        <label>Alamat</label><br>
-        <textarea name="alamat"><?php echo htmlspecialchars($alamat); ?></textarea>
+        <label>Alamat</label>
+        <br>
+        <textarea name="alamat"><?php
+            echo htmlspecialchars(
+                $alamat,
+                ENT_QUOTES,
+                "UTF-8"
+            );
+        ?></textarea>
         <br><br>
-
-        <label>No. HP</label><br>
-        <input type="tel"
+        <label>No. HP</label>
+        <br>
+        <input>
+            type="tel"
             name="no_hp"
-            value="<?php echo htmlspecialchars($no_hp); ?>"
-            maxlength="20">
+            value="<?php echo htmlspecialchars(
+                $no_hp,
+                ENT_QUOTES,
+                "UTF-8"
+            ); ?>"
+            maxlength="20"
         <br><br>
-
         <button type="submit">Simpan</button>
-
     </form>
-
 </body>
 </html>

@@ -19,8 +19,9 @@ $status = $_GET["status"] ?? "";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Pasien</title>
+    <link rel="stylesheet" href="/pwd-kelompok10-klinik/css/style.css?v=2">
 </head>
-<body>
+<body class="halaman-pasien">
 
     <h1>Data Pasien</h1>
 
